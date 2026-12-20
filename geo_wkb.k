@@ -1,7 +1,7 @@
 namespace geo_wkb;
 
 import std;
-import .internal.core;
+import .internal.geo_wkb_core;
 
 struct WkbResult {
     ok:          bool = false,
@@ -30,11 +30,11 @@ fn decode_geometry(buf: const u8[:]) -> WkbResult {
         return WkbResult { ok: false, rc: 2, .. };
     }
     let le = byte_order == 1;
-    let gtype = core::read_u32(buf, 1, le);
+    let gtype = geo_wkb_core::read_u32(buf, 1, le);
     if gtype == 1 {
         if buf.len < 13 { return WkbResult { ok: false, rc: 4, .. }; }
-        let x = core::read_i32_signed(buf, 5, le);
-        let y = core::read_i32_signed(buf, 9, le);
+        let x = geo_wkb_core::read_i32_signed(buf, 5, le);
+        let y = geo_wkb_core::read_i32_signed(buf, 9, le);
         if x < -180000 || x > 180000 || y < -90000 || y > 90000 {
             return WkbResult { ok: false, rc: 5, .. };
         }
@@ -42,15 +42,15 @@ fn decode_geometry(buf: const u8[:]) -> WkbResult {
     }
     if gtype == 2 {
         if buf.len < 9 { return WkbResult { ok: false, rc: 4, .. }; }
-        let n = core::read_u32(buf, 5, le);
+        let n = geo_wkb_core::read_u32(buf, 5, le);
         if n < 2 || n > 64 || buf.len < 9 + n * 8 {
             return WkbResult { ok: false, rc: 4, .. };
         }
-        let x0 = core::read_i32_signed(buf, 9, le);
-        let y0 = core::read_i32_signed(buf, 13, le);
+        let x0 = geo_wkb_core::read_i32_signed(buf, 9, le);
+        let y0 = geo_wkb_core::read_i32_signed(buf, 13, le);
         for i in 0..n {
-            let xi = core::read_i32_signed(buf, 9 + i * 8, le);
-            let yi = core::read_i32_signed(buf, 13 + i * 8, le);
+            let xi = geo_wkb_core::read_i32_signed(buf, 9 + i * 8, le);
+            let yi = geo_wkb_core::read_i32_signed(buf, 13 + i * 8, le);
             if xi < -180000 || xi > 180000 || yi < -90000 || yi > 90000 {
                 return WkbResult { ok: false, rc: 5, .. };
             }

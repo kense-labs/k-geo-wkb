@@ -1,6 +1,6 @@
 package {
     name = "geo_wkb"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K1803 K 几何二进制表示 (行业与生态 / 地理空间)"

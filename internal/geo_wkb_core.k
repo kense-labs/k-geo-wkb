@@ -1,4 +1,4 @@
-namespace core;
+namespace geo_wkb_core;
 
 import std;
 
