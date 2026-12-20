@@ -1,6 +1,6 @@
 # k-geo-wkb
 
-K1803 · 几何二进制表示 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1803 · 几何二进制表示 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Well-Known Binary (WKB) 几何二进制解码，支持大端/小端字节序、几何类型头与定点坐标解包及截断检测。
 
@@ -11,7 +11,7 @@ Well-Known Binary (WKB) 几何二进制解码，支持大端/小端字节序、�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geo_wkb;`：
 
 ```sh
-k add kense-labs/k-geo-wkb --version "^0.1.0"
+k add kense-labs/k-geo-wkb --version "^0.1.1"
 k lock
 k audit
 ```
