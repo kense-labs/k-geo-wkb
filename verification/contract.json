@@ -1,0 +1,8 @@
+{
+  "scope": "Well-Known Binary (WKB) 几何二进制解码，支持大端/小端字节序、几何类型头与定点坐标解包及截断检测。",
+  "domain": "大端/小端字节序、Point/LineString 类型与截断帧共 24 组 WKB 解码验证。",
+  "mutant": [
+    "    if byte_order != 0 && byte_order != 1 {",
+    "    if byte_order > 1 {"
+  ]
+}
