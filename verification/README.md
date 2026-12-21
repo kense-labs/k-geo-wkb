@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `6c5adad83add77f36c88855c9e938c1099640032`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `6ae0b5c1e9624ccb23b3c5a13ee8e79e795f0bb6`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Well-Known Binary (WKB) 几何二进制解码，支持大端/小端字节序、几何类型头与定点坐标解包及截断检测。
 - [独立判据及枚举](model.k) 生成 18 个观察值，期望为真的有 4 个，为假的有 14 个。
 - 输入边界为大端/小端字节序、Point/LineString 类型与截断帧共 24 组 WKB 解码验证。
