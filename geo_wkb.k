@@ -12,7 +12,7 @@ struct WkbResult {
     y0:          i64  = 0,
 }
 
-fn wkb_diagnostic(rc: i64) -> const u8[:] {
+inline fn wkb_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "truncated_wkb_header"; }
     if rc == 2 { return "invalid_byte_order"; }
@@ -21,7 +21,7 @@ fn wkb_diagnostic(rc: i64) -> const u8[:] {
     return "coordinate_out_of_range";
 }
 
-fn decode_geometry(buf: const u8[:]) -> WkbResult {
+inline fn decode_geometry(buf: const u8[:]) -> WkbResult {
     if buf.len < 5 {
         return WkbResult { ok: false, rc: 1, .. };
     }
